@@ -3,7 +3,7 @@ const { test, expect } = require('@playwright/test');
 const pieces = page => page.locator('#board img[src*="chesspieces"]');
 
 async function newGame(page, color = 'white') {
-  await page.goto('/');
+  await page.goto('./');
   await page.waitForLoadState('networkidle');
   await page.click('#resetBtn');
   await page.click(color === 'white' ? '#playWhite' : '#playBlack');
@@ -21,7 +21,7 @@ async function drag(page, from, to) {
 
 test.describe('Basic loading', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto('./');
   });
 
   test('shows Hebrew title, heading and subtitle', async ({ page }) => {
@@ -201,7 +201,7 @@ test.describe('Threat detector', () => {
 });
 
 test('should move a piece by tapping source then destination', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.waitForLoadState('networkidle');
   await page.click('#resetBtn');
   await page.click('#playWhite');
@@ -213,7 +213,7 @@ test('should move a piece by tapping source then destination', async ({ page }) 
 });
 
 test('medium and hard do not trade the queen for a defended pawn', async ({ page }) => {
-  await page.goto('/');
+  await page.goto('./');
   await page.waitForLoadState('networkidle');
   const result = await page.evaluate(() => {
     const out = [];
@@ -237,7 +237,7 @@ test('medium and hard do not trade the queen for a defended pawn', async ({ page
 
 test.describe('Teaching levels', () => {
   test.beforeEach(async ({ page }) => {
-    await page.goto('/');
+    await page.goto('./');
     await page.waitForLoadState('networkidle');
     await page.click('#resetBtn');
     await page.click('#playWhite');

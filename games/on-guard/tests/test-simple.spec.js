@@ -14,7 +14,7 @@ test('Chess app loads without errors', async ({ page, baseURL }) => {
     else console.log(`third-party load failed (ignored): ${r.status()} ${r.url()}`);
   });
 
-  await page.goto('/');
+  await page.goto('./');
   await page.waitForSelector('#board', { timeout: 5000 });
   await page.waitForTimeout(2000); // let late script errors surface
 

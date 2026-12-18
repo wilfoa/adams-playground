@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>המשחקים שלנו</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Rubik", "Varela Round", "Arial Hebrew", "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(160deg, #8fd3ff 0%, #c7f0c2 100%) fixed;
+    min-height: 100vh; color: #2b2b52;
+    display: flex; flex-direction: column; align-items: center; padding: 20px;
+  }
+  h1 { font-size: 2.8rem; color: #fff; text-shadow: 3px 3px 0 #ff7b54; margin: 20px 0 6px; text-align: center; }
+  .subtitle { font-size: 1.3rem; margin-bottom: 26px; text-align: center; }
+  .games { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; width: 100%; max-width: 900px; }
+  .game {
+    display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px;
+    background: #fff; border-radius: 26px; padding: 22px 18px; text-decoration: none; color: inherit;
+    border-top: 10px solid var(--c); box-shadow: 0 8px 0 rgba(0,0,0,.12);
+    transition: transform .15s;
+  }
+  .game:hover, .game:focus-visible { transform: translateY(-4px) scale(1.02); }
+  .game:active { transform: translateY(3px); box-shadow: 0 4px 0 rgba(0,0,0,.12); }
+  .icon { font-size: 4.5rem; line-height: 1.2; }
+  .title { font-size: 1.7rem; font-weight: bold; }
+  .desc { font-size: 1.05rem; line-height: 1.4; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+  .tag { font-size: .85rem; padding: 3px 10px; border-radius: 999px; background: #f1f3f5; }
+  .play { margin-top: 6px; font-size: 1.3rem; font-weight: bold; color: #fff; background: var(--c); padding: 8px 28px; border-radius: 999px; }
+</style>
+</head>
+<body>
+  <h1>המשחקים שלנו 🎮</h1>
+  <p class="subtitle">בחרו משחק:</p>
+  <main class="games" id="games"></main>
+
+<script src="games.js"></script>
+<script>
+  document.getElementById("games").innerHTML = GAMES.map(g => `
+    <a class="game" href="games/${g.id}/" style="--c:${g.color}">
+      <span class="icon">${g.icon}</span>
+      <span class="title">${g.title}</span>
+      <span class="desc">${g.desc}</span>
+      <span class="tags">${(g.tags || []).map(t => `<span class="tag">${t}</span>`).join("")}</span>
+      <span class="play">▶ שחקו</span>
+    </a>`).join("");
+</script>
+</body>
+</html>

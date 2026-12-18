@@ -1,6 +1,6 @@
 # AGENTS.md
 
-"On Guard!" (על המשמר!) is a static, bilingual web app (Hebrew RTL by default, plus English) that teaches kids to spot chess threats. It is live at https://wilfoa.github.io/on-guard/ and GitHub Pages serves the `main` branch as is.
+"On Guard!" (על המשמר!) is a static, bilingual web app (Hebrew RTL by default, plus English) that teaches kids to spot chess threats. It lives in `games/on-guard/` of the learn-glish games repo, whose `main` branch GitHub Pages serves as is.
 
 ## Layout
 
@@ -11,7 +11,7 @@
 | `styles.css` | All styles. Uses CSS logical properties so RTL and LTR both work. |
 | `chess-game-standalone.html` | **Generated** by `build-standalone.js`, which inlines the CSS and JS. Never edit it by hand. |
 | `tests/*.spec.js` | Playwright end-to-end tests. |
-| `.github/workflows/tests.yml` | CI: runs Playwright on pushes to `main` and on PRs. |
+| `../../.github/workflows/tests.yml` | CI (at the games repo root): runs Playwright on pushes to `main` and on PRs. |
 
 Runtime libraries load from CDNs: jQuery 3.6, chess.js 0.10.3, chessboard.js 1.0.0 and the Rubik font. The project has no bundler and no runtime npm dependencies. The only npm packages are the dev dependencies `@playwright/test` and `http-server`.
 
@@ -19,7 +19,7 @@ Runtime libraries load from CDNs: jQuery 3.6, chess.js 0.10.3, chessboard.js 1.0
 
 ```bash
 npm install
-npm run serve     # http-server on :8080 (Playwright starts this itself)
+npm run serve     # serves the whole games repo on :8080; this game is at /games/on-guard/
 npm test          # chromium/webkit/chrome locally, then Firefox in Docker (Docker must be running)
 npm run build     # regenerate chess-game-standalone.html
 ```

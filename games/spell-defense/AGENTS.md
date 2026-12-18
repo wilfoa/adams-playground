@@ -8,7 +8,7 @@ Spell Defense is a spelling tower-defence browser game for a young child (2nd gr
 
 ## 2. Hard constraints
 
-- **Classic `<script>` tags only.** No ES modules, no `fetch`, no build step. The game must run from `file://` and from the GitHub Pages subpath `/ex-spell-otion/`.
+- **Classic `<script>` tags only.** No ES modules, no `fetch`, no build step. The game must run from `file://` and from the GitHub Pages subpath `/<repo>/games/spell-defense/`.
 - **Relative paths only** (`src/game.js`, never `/src/game.js`).
 - **No dependencies.** `package.json` has no `dependencies`; tests use Node's built-in runner.
 - **No emojis anywhere in the UI.** Use inline SVG icons.
@@ -89,7 +89,7 @@ Opening `index.html` directly also works.
 
 ## 7. Deploy
 
-GitHub Pages serves the repository root of `main` (`.nojekyll` is present). Develop on a feature branch and squash-merge into `main`. There is no build or CI step.
+This game lives in `games/spell-defense/` of the learn-glish games repo; GitHub Pages serves that repo's `main` root. CI (repo-root `.github/workflows/tests.yml`) runs `node --test` here. There is no build step.
 
 ## 8. Conventions
 

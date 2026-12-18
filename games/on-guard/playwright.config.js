@@ -8,7 +8,7 @@ module.exports = defineConfig({
   workers: process.env.CI ? 1 : undefined,
   reporter: 'html',
   use: {
-    baseURL: 'http://127.0.0.1:8080',
+    baseURL: 'http://127.0.0.1:8080/games/on-guard/',  // served from the games repo root
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
   },

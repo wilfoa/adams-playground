@@ -5,14 +5,25 @@ on:
   pull_request:
 
 jobs:
-  playwright:
+  spell-defense:
     runs-on: ubuntu-latest
+    defaults: { run: { working-directory: games/spell-defense } }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node --test
+
+  on-guard:
+    runs-on: ubuntu-latest
+    defaults: { run: { working-directory: games/on-guard } }
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: games/on-guard/package-lock.json
       - run: npm ci
       - run: npx playwright install --with-deps chromium firefox webkit chrome
       - run: npx playwright test --reporter=list
@@ -20,4 +31,4 @@ jobs:
         if: failure()
         with:
           name: playwright-report
-          path: playwright-report/
+          path: games/on-guard/playwright-report/
