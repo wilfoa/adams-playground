@@ -9,7 +9,7 @@
     "test:ui": "playwright test --ui",
     "test:headed": "playwright test --headed",
     "test:debug": "playwright test --debug",
-    "serve": "npx http-server ../.. -p 8080",
+    "serve": "npx http-server ../.. -p 8097",
     "test:firefox": "docker run --rm --ipc=host -v \"$PWD\":/work -w /work mcr.microsoft.com/playwright:v$(node -p \"require('@playwright/test/package.json').version\")-noble npx playwright test --project=firefox --reporter=list --workers=2"
   },
   "keywords": [

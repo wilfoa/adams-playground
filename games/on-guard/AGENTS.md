@@ -19,7 +19,7 @@ Runtime libraries load from CDNs: jQuery 3.6, chess.js 0.10.3, chessboard.js 1.0
 
 ```bash
 npm install
-npm run serve     # serves the whole games repo on :8080; this game is at /games/on-guard/
+npm run serve     # serves the whole games repo on :8097; this game is at /games/on-guard/
 npm test          # chromium/webkit/chrome locally, then Firefox in Docker (Docker must be running)
 npm run build     # regenerate chess-game-standalone.html
 ```
