@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>משחק המילים באנגלית</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- START -->
+<div id="start" class="screen active">
+  <h1>משחק המילים 🎉</h1>
+  <p class="subtitle">קוראים את המילה באנגלית ולוחצים על התמונה המתאימה.<br>כמה שיותר מהר – יותר נקודות!</p>
+  <p class="label">בחרו נושאים:</p>
+  <div class="topics" id="topics"></div>
+  <button class="big-btn" id="playBtn">▶ בואו נשחק!</button>
+  <button class="big-btn blue" id="albumBtn">📒 האוסף שלי</button>
+  <div class="stats" id="stats"></div>
+  <label class="voice">🗣️ קול: <select id="voiceSel"></select></label>
+  <button class="sound-toggle" id="soundBtn" title="צלילים"></button>
+</div>
+
+<!-- GAME -->
+<div id="game" class="screen">
+  <div class="hud">
+    <button class="home-btn" id="homeBtn" title="חזרה">🏠</button>
+    <span id="round" dir="ltr"></span>
+    <span id="streak"></span>
+    <span id="score"></span>
+  </div>
+  <div class="word-box">
+    <div class="badge" id="badge"></div>
+    <div class="word-row">
+      <span class="word" id="word" dir="ltr" lang="en" title="לחצו כדי לשמוע"></span>
+      <button class="speak" id="speakBtn" title="שמעו את המילה">🔊</button>
+    </div>
+    <div class="meaning" id="meaning"></div>
+  </div>
+  <div class="feedback" id="feedback"></div>
+  <div class="timer"><div class="timer-fill" id="timerFill"></div></div>
+  <div class="cards" id="cards"></div>
+</div>
+
+<!-- END -->
+<div id="end" class="screen">
+  <h1 id="endTitle"></h1>
+  <div class="stars" id="stars"></div>
+  <div class="final" id="finalScore"></div>
+  <div class="best" id="newBest"></div>
+  <div class="panel" id="newStickers"></div>
+  <div class="panel" id="review"></div>
+  <div>
+    <button class="big-btn" id="againBtn">🔁 עוד משחק</button>
+    <button class="big-btn blue" id="menuBtn">🏠 תפריט</button>
+  </div>
+</div>
+
+<!-- ALBUM -->
+<div id="album" class="screen">
+  <h1>📒 האוסף שלי</h1>
+  <p class="subtitle">כל מילה שעונים עליה נכון 3 פעמים בניסיון הראשון הופכת למדבקה!<br>לחצו על מדבקה כדי לשמוע אותה.</p>
+  <div id="albumList"></div>
+  <button class="big-btn blue" id="albumBack">→ חזרה</button>
+  <button class="reset" id="resetBtn">איפוס התקדמות</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="words.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
