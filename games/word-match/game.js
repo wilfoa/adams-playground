@@ -49,38 +49,19 @@ function beep(freqs, dur = 0.12) {
   } catch {}
 }
 
-let enVoice = null;
-function loadVoices() {
-  // Browsers don't report a voice's gender, so match known US female voice names
-  // (Chrome, Windows/Edge, Mac/iOS, Android), best first.
-  const en = speechSynthesis.getVoices().filter(x => /^en/i.test(x.lang));
-  const us = en.filter(x => /^en[-_]US/i.test(x.lang));
-  fillVoiceSelect(en);
-  const chosen = en.find(x => x.name === store.get("voice", ""));
-  if (chosen) { enVoice = chosen; return; }
-  const FEMALE = ["Google US English", "Jenny", "Aria", "Ava", "Samantha", "Allison", "Susan", "Zira", "Joanna", "Salli",
-    "+Annie", "+female2", "+Linda", "+Belinda", "+Alicia", "+Andrea", "+female1", "Female"];  // "+X" = Linux eSpeak female variants
-  const MALE = /David|Mark|Guy|Alex|Fred|Tom|Aaron|Daniel|Male/i;
-  enVoice = FEMALE.map(n => us.find(x => x.name.includes(n))).find(Boolean)
-         || us.find(x => !MALE.test(x.name)) || us[0] || null;
-}
-// Voice chooser on the start screen (the parent picks once; saved in the browser).
-function fillVoiceSelect(en) {
-  const sel = $("voiceSel");
-  const saved = store.get("voice", "");
-  sel.innerHTML = `<option value="">אוטומטי</option>` +
-    en.map(x => `<option value="${x.name.replace(/"/g, "&quot;")}">${x.name} (${x.lang})</option>`).join("");
-  sel.value = en.some(x => x.name === saved) ? saved : "";
-}
-$("voiceSel").onchange = e => { store.set("voice", e.target.value); loadVoices(); say("Hello! cat, dog, apple"); };
-if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
-function say(text) {
-  if (!("speechSynthesis" in window)) return;
-  speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(text);
-  u.lang = "en-US"; u.rate = 0.8;
-  if (enVoice) u.voice = enVoice;
-  speechSynthesis.speak(u);
+// Words are pre-recorded (audio/<word>.mp3, made by tools/make-audio.sh in a US female voice),
+// so every device sounds the same. The browser's own voice is only a fallback.
+let clip = null;
+function say(word) {
+  if (clip) clip.pause();
+  if ("speechSynthesis" in window) speechSynthesis.cancel();
+  clip = new Audio(`audio/${word.replace(/ /g, "-")}.mp3`);
+  clip.play().catch(e => {
+    if (e.name === "NotAllowedError" || !("speechSynthesis" in window)) return;   // autoplay blocked: user can tap 🔊
+    const u = new SpeechSynthesisUtterance(word);
+    u.lang = "en-US"; u.rate = 0.8;
+    speechSynthesis.speak(u);
+  });
 }
 
 let toastTimer;

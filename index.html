@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>המשחקים שלנו</title>
+<title>מגרש המשחקים</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -14,6 +14,10 @@
   }
   h1 { font-size: 2.8rem; color: #fff; text-shadow: 3px 3px 0 #ff7b54; margin: 20px 0 6px; text-align: center; }
   .subtitle { font-size: 1.3rem; margin-bottom: 26px; text-align: center; }
+  main { width: 100%; max-width: 900px; }
+  section { margin-bottom: 34px; }
+  h2 { font-size: 1.9rem; margin-bottom: 2px; }
+  .section-desc { font-size: 1.1rem; margin-bottom: 14px; opacity: .85; }
   .games { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; width: 100%; max-width: 900px; }
   .game {
     display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px;
@@ -32,20 +36,29 @@
 </style>
 </head>
 <body>
-  <h1>המשחקים שלנו 🎮</h1>
-  <p class="subtitle">בחרו משחק:</p>
-  <main class="games" id="games"></main>
+  <h1>מגרש המשחקים 🎪</h1>
+  <p class="subtitle">משחקים, לומדים ויוצרים – הכול במקום אחד</p>
+  <main id="sections"></main>
 
 <script src="games.js"></script>
 <script>
-  document.getElementById("games").innerHTML = GAMES.map(g => `
+  const card = g => `
     <a class="game" href="games/${g.id}/" style="--c:${g.color}">
       <span class="icon">${g.icon}</span>
       <span class="title">${g.title}</span>
       <span class="desc">${g.desc}</span>
       <span class="tags">${(g.tags || []).map(t => `<span class="tag">${t}</span>`).join("")}</span>
-      <span class="play">▶ שחקו</span>
-    </a>`).join("");
+      <span class="play">▶ ${g.section === "create" ? "יוצרים" : "שחקו"}</span>
+    </a>`;
+  document.getElementById("sections").innerHTML = SECTIONS.map(sec => {
+    const items = GAMES.filter(g => g.section === sec.id);
+    return items.length ? `
+      <section>
+        <h2>${sec.title}</h2>
+        <p class="section-desc">${sec.desc}</p>
+        <div class="games">${items.map(card).join("")}</div>
+      </section>` : "";
+  }).join("");
 </script>
 </body>
 </html>
